@@ -3,214 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | Arno's Exterior Cleaning</title>
-  <meta name="description" content="Privacy Policy for Arno's Exterior Cleaning, serving Ozaukee County, Wisconsin." />
+  <title>Privacy Policy | Orca Exterior Cleaning</title>
+  <meta name="description" content="Privacy Policy for Orca Exterior Cleaning, serving Ozaukee County, Wisconsin." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Colors sampled from the Orca logo */
     :root {
-      --navy:       #0B1E3D;
-      --navy-mid:   #122850;
-      --aqua:       #00C9E0;
-      --aqua-bright:#4DDFEF;
-      --gold:       #F4A40A;
-      --white:      #ffffff;
-      --off-white:  #e8f4f8;
-      --muted:      #8dacc8;
+      --black: #000000;
+      --white: #ffffff;
+      --aqua: #04C8CE;
+      --teal: #206675;
+      --mist: #eef6f7;
+      --ink-soft: #46545a;
+      --foam-soft: #b7c6ca;
+      --line: #d5e0e2;
+      --field: #7d8e93;
+      --error: #b3261e;
+      --pad: clamp(20px, 5vw, 64px);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--white); color: var(--black); line-height: 1.7; overflow-x: hidden; min-height: 100vh; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--navy);
-      color: var(--white);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    a { text-decoration: none; color: var(--aqua); transition: color 0.3s; }
-    a:hover { color: var(--aqua-bright); }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--navy);
-      border-bottom: 1px solid rgba(0,201,224,0.12);
-      padding: 16px clamp(20px,5vw,60px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
-    }
-
-    .nav-logo img {
-      height: 56px;
-      width: auto;
-      border-radius: 10px;
-      background: #f0ece6;
-      padding: 2px 6px;
-    }
-
-    .nav-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.3s;
-    }
-    .nav-back:hover { color: var(--aqua-bright); }
+    nav { position: sticky; top: 0; z-index: 100; height: 92px; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { display: block; height: 78px; width: auto; }
+    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; color: var(--black); }
     .nav-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* HERO BAND */
-    .page-hero {
-      background: linear-gradient(135deg, #06111f 0%, var(--navy-mid) 100%);
-      border-bottom: 1px solid rgba(0,201,224,0.1);
-      padding: 60px clamp(20px,5vw,60px);
-      text-align: center;
-    }
+    .page-hero { position: relative; background: var(--black); color: var(--white); padding: 56px var(--pad) clamp(110px, 13vw, 180px); text-align: center; }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 14px; }
+    .page-hero p { color: var(--foam-soft); max-width: 56ch; margin: 0 auto; }
+    .wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(60px, 9vw, 130px); display: block; }
 
-    .page-hero .label {
-      display: inline-block;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--aqua); margin-bottom: 14px;
-    }
+    footer { border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: var(--ink-soft); }
+    footer .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
-    .page-hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 14px;
-    }
-
-    .page-hero p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* CONTENT */
-    .content-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 70px clamp(20px,5vw,40px) 100px;
-    }
-
-    .section {
-      margin-bottom: 52px;
-    }
-
-    .section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(0,201,224,0.15);
-    }
-
-    .section h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--off-white);
-      margin: 20px 0 8px;
-    }
-
-    .section p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.75;
-    }
-
-    .section ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .section ul li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      padding-left: 20px;
-      position: relative;
-      line-height: 1.65;
-    }
-
-    .section ul li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--aqua);
-      opacity: 0.6;
-    }
-
-    .highlight-box {
-      background: rgba(0,201,224,0.06);
-      border: 1px solid rgba(0,201,224,0.18);
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 14px;
-    }
-
-    .highlight-box p {
-      margin-bottom: 0;
-    }
-
-    .contact-block {
-      background: rgba(244,164,10,0.07);
-      border: 1px solid rgba(244,164,10,0.2);
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-top: 52px;
-    }
-
-    .contact-block h2 {
-      border-bottom-color: rgba(244,164,10,0.2);
-    }
-
-    .contact-block p { margin-bottom: 6px; }
-    .contact-block a { color: var(--gold); }
-    .contact-block a:hover { color: #ffc94d; }
-
-    /* FOOTER */
-    footer {
-      background: #060f1c;
-      border-top: 1px solid rgba(0,201,224,0.1);
-      padding: 28px clamp(20px,5vw,60px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    footer p { font-size: 0.8rem; color: rgba(141,172,200,0.45); }
-    footer .footer-links { display: flex; gap: 20px; }
-    footer .footer-links a { font-size: 0.8rem; color: rgba(141,172,200,0.45); }
-    footer .footer-links a:hover { color: var(--aqua); }
+    .content-wrap { max-width: 800px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 40px) 96px; }
+    .section { margin-bottom: 48px; }
+    .section h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 3px solid var(--black); }
+    .section h3 { font-size: 1.02rem; font-weight: 700; margin: 22px 0 8px; }
+    .section p, .section li { color: var(--ink-soft); font-size: 0.97rem; }
+    .section p { margin-bottom: 14px; }
+    .section strong { color: var(--black); }
+    .section p a, .section li a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .section ul { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
+    .section ul li { padding-left: 22px; position: relative; }
+    .section ul li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); }
+    .highlight-box, .warning-box { background: var(--mist); border-radius: 18px; padding: 24px 28px; margin-bottom: 44px; }
+    .warning-box { margin: 18px 0; }
+    .section .warning-box p { margin: 0; color: var(--black); font-weight: 500; }
+    .contact-block { background: var(--black); border-radius: 28px 28px 90px 28px; padding: 36px clamp(24px, 5vw, 44px); margin: 56px 0 0; }
+    .contact-block h2 { color: var(--white); border-color: var(--aqua); }
+    .contact-block p { color: var(--foam-soft); margin-bottom: 6px; overflow-wrap: anywhere; }
+    .contact-block strong { color: var(--white); }
+    .contact-block p a { color: var(--aqua); }
+    @media (max-width: 600px) { nav { height: 78px; } .nav-logo img { height: 66px; } }
   </style>
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="nav-logo">
-      <img src="arnos-logo.jpg" alt="Arno's Exterior Cleaning" />
+      <img src="orca-logo.png" alt="Orca Exterior Cleaning" />
     </a>
     <a href="index.html" class="nav-back">
       <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -219,15 +78,18 @@
   </nav>
 
   <div class="page-hero">
-    <span class="label">Legal</span>
     <h1>Privacy Policy</h1>
     <p>Last updated: <span id="lastUpdated"></span></p>
+    <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--aqua)" d="M0 92 C260 10 520 6 800 58 C1050 104 1260 96 1440 22 L1440 60 C1240 118 1040 128 790 84 C520 38 250 44 0 122 Z"/>
+      <path fill="var(--white)" d="M0 116 C250 40 520 34 790 80 C1040 124 1240 114 1440 54 L1440 141 L0 141 Z"/>
+    </svg>
   </div>
 
   <div class="content-wrap">
 
     <div class="highlight-box">
-      <p>Arno's Exterior Cleaning ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or use our services. Please read this policy carefully.</p>
+      <p>Orca Exterior Cleaning ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or use our services. Please read this policy carefully.</p>
     </div>
 
     <div class="section">
@@ -274,7 +136,7 @@
       <p>We may share your information only in the following limited circumstances:</p>
       <ul>
         <li><strong>Service providers:</strong> Third-party tools we use to operate our business (such as our email delivery provider) may process your data as described in their own privacy policies.</li>
-        <li><strong>Legal requirements:</strong> We may disclose information if required by law, court order, or to protect the rights and safety of Arno's, our customers, or the public.</li>
+        <li><strong>Legal requirements:</strong> We may disclose information if required by law, court order, or to protect the rights and safety of Orca, our customers, or the public.</li>
         <li><strong>Business transfer:</strong> In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction.</li>
       </ul>
     </div>
@@ -304,7 +166,7 @@
 
     <div class="section">
       <h2>7. SMS &amp; Text Message Communications</h2>
-      <p>By calling or texting Arno's Exterior Cleaning at <a href="tel:+12623336556">(262) 333-6556</a>, or by checking the SMS consent box on our quote form, you consent to receive text messages from us regarding your service request, including scheduling confirmations, appointment reminders, and follow-up communications.</p>
+      <p>By calling or texting Orca Exterior Cleaning at <a href="tel:+12623336556">(262) 333-6556</a>, or by checking the SMS consent box on our quote form, you consent to receive text messages from us regarding your service request, including scheduling confirmations, appointment reminders, and follow-up communications.</p>
       <ul>
         <li><strong>Opt-in:</strong> Consent is given when you contact us by phone or text, or when you check the SMS consent checkbox on our quote/booking form.</li>
         <li><strong>Message frequency:</strong> Message frequency varies based on your service requests and interactions with us.</li>
@@ -338,7 +200,7 @@
     <div class="section contact-block">
       <h2>12. Contact Us</h2>
       <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
-      <p style="margin-top:14px;"><strong style="color:var(--off-white);">Arno's Exterior Cleaning</strong></p>
+      <p style="margin-top:14px;"><strong>Orca Exterior Cleaning</strong></p>
       <p>Ozaukee County, Wisconsin</p>
       <p>Email: <a href="mailto:contact@aquanovapw.com">contact@aquanovapw.com</a></p>
       <p>Phone: <a href="tel:+12623336556">(262) 333-6556</a></p>
@@ -347,7 +209,7 @@
   </div>
 
   <footer>
-    <p>&copy; <span id="year"></span> Arno's Exterior Cleaning &mdash; <a href="tel:+12623336556" style="color:inherit;">(262) 333-6556</a> &mdash; All rights reserved.</p>
+    <p>&copy; <span id="year"></span> Orca Exterior Cleaning &mdash; <a href="tel:+12623336556">(262) 333-6556</a> &mdash; All rights reserved.</p>
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
       <a href="tos.html">Terms of Service</a>
