@@ -15,10 +15,10 @@
   ══════════════════════════════════════════════════════
   1. Go to https://www.emailjs.com and create a free account
   2. Click "Email Services" → Add New Service → choose Gmail
-     • Sign in with contact@aquanovapw.com
+     • Sign in with contact@orcaexterior.com
      • Note the Service ID (e.g. "service_abc123")
   3. Click "Email Templates" → Create New Template
-     • Set "To Email" to: contact@aquanovapw.com
+     • Set "To Email" to: contact@orcaexterior.com
      • Set Subject to:    {{subject}}
      • Set Content to:    {{message}}
      • Save and note the Template ID (e.g. "template_xyz456")
@@ -249,8 +249,15 @@
             </div>
           </div>
 
+          <div class="service-toggle" data-svc="windowCleaning" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">Window Cleaning</span>
+            </div>
+          </div>
+
         </div>
-        <p class="pricing-note">Houses over 5,000 sq ft or 4+ stories receive a custom quote</p>
+        <p class="pricing-note">Window cleaning, houses over 5,000 sq ft, and 4+ story homes receive a custom quote</p>
         <div class="step-actions">
           <button class="btn-primary" onclick="s1Next()">
             Continue
@@ -365,6 +372,21 @@
               <div class="radio-chip" data-gutter-stories="3" onclick="pickGutterStories(this)">3+ Stories</div>
             </div>
             <div class="field-error" id="err-gutter-stories">Please select the number of stories.</div>
+          </div>
+        </div>
+
+        <!-- Window Cleaning -->
+        <div class="cond-block" id="cond-windowCleaning">
+          <hr class="cond-divider" />
+          <div class="cond-title">Window Cleaning</div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="meas-windows">Number of Windows <span class="req">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="meas-windows" class="field-input" placeholder="e.g. 20" min="1" />
+              <span class="unit-badge">windows</span>
+            </div>
+            <div class="field-error" id="err-windows">Please enter the number of windows.</div>
+            <div class="field-hint">An estimate is fine. Window cleaning is priced by custom quote.</div>
           </div>
         </div>
 
@@ -578,6 +600,12 @@
         }
       }
 
+      // Window Cleaning (no set rate yet: always a custom quote)
+      if (inputs.services.includes("windowCleaning") && !manualQuoteRequired) {
+        manualQuoteRequired = true;
+        manualQuoteReason = "Window cleaning requires a custom quote.";
+      }
+
       // Minimum job price
       if (total < 200 && !manualQuoteRequired) {
         total = 200;
@@ -599,6 +627,7 @@
         deckSqft:      parseFloat(document.getElementById('meas-deck')?.value)     || 0,
         fenceLinearFt: parseFloat(document.getElementById('meas-fence')?.value)    || 0,
         gutterStories: S.gutterStories || 0,
+        windowCount:   parseFloat(document.getElementById('meas-windows')?.value)  || 0,
       };
     }
 
@@ -609,6 +638,7 @@
       deck:           'Deck Cleaning',
       fence:          'Fence Cleaning',
       gutterCleaning: 'Gutter Cleaning',
+      windowCleaning: 'Window Cleaning',
     };
 
     /* ════════════════════════════════════════
@@ -623,7 +653,7 @@
     function s1Next() {
       if (!S.services.size) { document.getElementById('err-s1').style.display = 'block'; return; }
       // Show conditional measurement blocks
-      ['houseWash', 'driveway', 'deck', 'fence', 'gutterCleaning'].forEach(k => {
+      ['houseWash', 'driveway', 'deck', 'fence', 'gutterCleaning', 'windowCleaning'].forEach(k => {
         const el = document.getElementById('cond-' + k);
         if (el) el.classList.toggle('show', S.services.has(k));
       });
@@ -729,6 +759,12 @@
         }
       }
 
+      if (S.services.has('windowCleaning')) {
+        const v = document.getElementById('meas-windows');
+        if (!v.value || parseFloat(v.value) <= 0) { v.classList.add('err'); document.getElementById('err-windows').style.display = 'block'; valid = false; }
+        else { v.classList.remove('err'); document.getElementById('err-windows').style.display = 'none'; }
+      }
+
       if (!valid) { document.getElementById('err-s2').style.display = 'block'; return; }
       document.getElementById('err-s2').style.display = 'none';
       goStep(3);
@@ -772,6 +808,7 @@
         deck:           'Deck Cleaning',
         fence:          'Fence Cleaning',
         gutterCleaning: 'Gutter Cleaning',
+        windowCleaning: 'Window Cleaning',
       };
       const svcRows = [...S.services].map(k => {
         if (k === 'houseWash' && inputs.houseSqft > 0) {
@@ -785,6 +822,7 @@
           const gs = inputs.gutterStories >= 3 ? '3+-story' : `${inputs.gutterStories}-story`;
           return rrow(svcNames[k], gs);
         }
+        if (k === 'windowCleaning' && inputs.windowCount > 0) return rrow(svcNames[k], `${inputs.windowCount.toLocaleString()} window${inputs.windowCount === 1 ? '' : 's'}`);
         return '';
       }).join('');
 
@@ -860,6 +898,9 @@
         }
       }
 
+      if (S.services.has('windowCleaning') && inputs.windowCount > 0)
+        qLines.push(`  Window Cleaning: ${inputs.windowCount.toLocaleString()} windows — CUSTOM QUOTE`);
+
       const totalLine = result.manualQuoteRequired
         ? `  TOTAL: CUSTOM QUOTE REQUIRED\n  Reason: ${result.manualQuoteReason}`
         : `  TOTAL: $${result.total}${computeRawTotal(inputs) < 200 ? ' (minimum applied)' : ''}`;
@@ -917,7 +958,7 @@ Final pricing confirmed after on-site assessment.
 
       /* Fallback: mailto */
       const a = document.createElement('a');
-      a.href = `mailto:contact@aquanovapw.com?subject=${encodeURIComponent(emailParams.subject)}&body=${encodeURIComponent(msgBody)}`;
+      a.href = `mailto:contact@orcaexterior.com?subject=${encodeURIComponent(emailParams.subject)}&body=${encodeURIComponent(msgBody)}`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       showSuccess(first, email, result);
     }
