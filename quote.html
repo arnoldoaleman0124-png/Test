@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get a Free Quote | Arno's Exterior Cleaning</title>
-  <meta name="description" content="Get an instant price estimate from Arno's Exterior Cleaning. Enter your measurements and get a quote in seconds." />
+  <title>Get a Free Quote | Orca Exterior Cleaning</title>
+  <meta name="description" content="Get an instant price estimate from Orca Exterior Cleaning. Enter your measurements and get a quote in seconds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!--
   ══════════════════════════════════════════════════════
@@ -28,293 +28,135 @@
   -->
 
   <style>
+    /* Colors sampled from the Orca logo */
     :root {
-      --navy:       #0B1E3D;
-      --navy-mid:   #122850;
-      --aqua:       #00C9E0;
-      --aqua-bright:#4DDFEF;
-      --gold:       #F4A40A;
-      --white:      #ffffff;
-      --off-white:  #e8f4f8;
-      --muted:      #8dacc8;
+      --black: #000000;
+      --white: #ffffff;
+      --aqua: #04C8CE;
+      --teal: #206675;
+      --mist: #eef6f7;
+      --ink-soft: #46545a;
+      --foam-soft: #b7c6ca;
+      --line: #d5e0e2;
+      --field: #7d8e93;
+      --error: #b3261e;
+      --pad: clamp(20px, 5vw, 64px);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--navy);
-      color: var(--white);
-      line-height: 1.7;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-    a { text-decoration: none; color: var(--aqua); transition: color 0.3s; }
-    a:hover { color: var(--aqua-bright); }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--white); color: var(--black); line-height: 1.7; overflow-x: hidden; min-height: 100vh; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--navy);
-      border-bottom: 1px solid rgba(0,201,224,0.12);
-      padding: 16px clamp(20px,5vw,60px);
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
-    }
-    .nav-logo img { height: 56px; width: auto; border-radius: 10px; background: #f0ece6; padding: 2px 6px; }
-    .nav-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--muted); transition: color 0.3s;
-    }
-    .nav-back:hover { color: var(--aqua-bright); }
+    nav { position: sticky; top: 0; z-index: 100; height: 92px; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { display: block; height: 78px; width: auto; }
+    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; color: var(--black); }
     .nav-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ── HERO ── */
-    .page-hero {
-      background: linear-gradient(135deg, #06111f 0%, var(--navy-mid) 100%);
-      border-bottom: 1px solid rgba(0,201,224,0.1);
-      padding: 52px clamp(20px,5vw,60px);
-      text-align: center;
-    }
-    .page-hero .label {
-      display: inline-block; font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--aqua); margin-bottom: 14px;
-    }
-    .page-hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700; color: var(--white); margin-bottom: 10px;
-    }
-    .page-hero p { font-size: 0.9rem; color: var(--muted); }
+    .page-hero { position: relative; background: var(--black); color: var(--white); padding: 56px var(--pad) clamp(110px, 13vw, 180px); text-align: center; }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 14px; }
+    .page-hero p { color: var(--foam-soft); max-width: 56ch; margin: 0 auto; }
+    .wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(60px, 9vw, 130px); display: block; }
 
-    /* ── PROGRESS ── */
-    .progress-wrapper {
-      background: var(--navy-mid);
-      border-bottom: 1px solid rgba(0,201,224,0.1);
-      padding: 22px clamp(20px,5vw,60px);
-    }
-    .progress-steps { display: flex; align-items: center; max-width: 580px; margin: 0 auto; }
-    .progress-step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
-    .progress-step-circle {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 2px solid rgba(141,172,200,0.22); background: transparent;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 700; color: var(--muted);
-      transition: all 0.35s;
-    }
-    .progress-step.active .progress-step-circle { border-color: var(--aqua); background: rgba(0,201,224,0.1); color: var(--aqua); }
-    .progress-step.done  .progress-step-circle  { border-color: var(--aqua); background: var(--aqua); color: var(--navy); }
-    .progress-step-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); transition: color 0.3s; white-space: nowrap; }
-    .progress-step.active .progress-step-label,
-    .progress-step.done  .progress-step-label  { color: var(--aqua); }
-    .progress-line { flex: 1; height: 2px; background: rgba(141,172,200,0.13); margin: 0 10px; margin-bottom: 22px; position: relative; overflow: hidden; }
-    .progress-line-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--aqua); width: 0%; transition: width 0.4s ease; }
+    footer { border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: var(--ink-soft); }
+    footer .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
-    /* ── FORM LAYOUT ── */
-    .form-outer { max-width: 680px; margin: 0 auto; padding: 48px clamp(16px,4vw,32px) 100px; }
+    /* Progress */
+    .progress-wrapper { padding: 20px var(--pad) 0; }
+    .progress-steps { display: flex; align-items: center; max-width: 620px; margin: 0 auto; }
+    .progress-step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .progress-step-circle { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--field); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); transition: background 0.3s, border-color 0.3s, color 0.3s; }
+    .progress-step.active .progress-step-circle { border-color: var(--black); background: var(--black); color: var(--white); }
+    .progress-step.done .progress-step-circle { border-color: var(--aqua); background: var(--aqua); color: var(--black); }
+    .progress-step-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+    .progress-step.active .progress-step-label { color: var(--black); font-weight: 700; }
+    .progress-line { flex: 1; height: 3px; background: var(--line); margin: 0 10px 26px; position: relative; }
+    .progress-line-fill { position: absolute; inset: 0 auto 0 0; background: var(--aqua); width: 0; transition: width 0.4s ease; }
+
+    /* Form */
+    .form-outer { max-width: 720px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 32px) 96px; }
     .form-step { display: none; }
-    .form-step.active { display: block; animation: fadeUp 0.3s ease; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .step-header-bar {
-      background: var(--navy-mid);
-      border: 1px solid rgba(0,201,224,0.15);
-      border-radius: 14px 14px 0 0;
-      padding: 18px 26px;
-      font-size: 0.95rem; font-weight: 700; color: var(--white);
-      letter-spacing: 0.04em; text-align: center;
-    }
-    .step-card {
-      background: rgba(14,34,69,0.7);
-      border: 1px solid rgba(0,201,224,0.1);
-      border-top: none; border-radius: 0 0 14px 14px;
-      padding: 28px 26px;
-    }
-
-    /* ── SERVICE CARDS (Step 1) ── */
-    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .service-toggle {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 16px; background: rgba(11,30,61,0.8);
-      border: 1.5px solid rgba(141,172,200,0.18); border-radius: 10px;
-      cursor: pointer; transition: all 0.22s; user-select: none;
-    }
-    .service-toggle:hover  { border-color: rgba(0,201,224,0.45); background: rgba(0,201,224,0.05); }
-    .service-toggle.selected { border-color: var(--aqua); background: rgba(0,201,224,0.09); }
-    .svc-check {
-      width: 20px; height: 20px; border: 2px solid rgba(141,172,200,0.35); border-radius: 5px;
-      flex-shrink: 0; margin-top: 2px;
-      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
-    }
+    .form-step.active { display: block; }
+    .step-header-bar { background: var(--black); color: var(--white); border-radius: 22px 22px 0 0; padding: 20px 28px; font-size: 1.15rem; font-weight: 700; }
+    .step-card { border: 1px solid var(--line); border-top: 5px solid var(--aqua); border-radius: 0 0 22px 22px; padding: 28px; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .service-toggle { display: flex; align-items: center; gap: 12px; padding: 18px 16px; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; user-select: none; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    .service-toggle:hover { border-color: var(--black); }
+    .service-toggle.selected { background: var(--black); border-color: var(--black); color: var(--white); }
+    .svc-check { width: 24px; height: 24px; border: 2px solid var(--field); border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .service-toggle.selected .svc-check { background: var(--aqua); border-color: var(--aqua); }
-    .svc-check svg { width: 11px; height: 11px; stroke: var(--navy); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.4); transition: all 0.2s; }
-    .service-toggle.selected .svc-check svg { opacity: 1; transform: scale(1); }
-    .svc-info { display: flex; flex-direction: column; gap: 3px; }
-    .svc-label { font-size: 0.855rem; font-weight: 600; color: var(--muted); transition: color 0.2s; line-height: 1.3; }
-    .service-toggle.selected .svc-label { color: var(--white); }
-    .svc-rate  { font-size: 0.72rem; color: rgba(0,201,224,0.65); font-weight: 500; }
+    .svc-check svg { width: 14px; height: 14px; stroke: var(--black); fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .service-toggle.selected .svc-check svg { opacity: 1; }
+    .svc-label { font-weight: 600; line-height: 1.3; }
+    .pricing-note, .field-hint, .review-disclaimer { font-size: 0.85rem; color: var(--ink-soft); }
+    .field-hint { margin-top: 6px; }
+    .review-disclaimer { text-align: center; }
 
-    .pricing-note {
-      font-size: 0.76rem; color: rgba(141,172,200,0.55);
-      text-align: center; margin-top: 4px;
-    }
-
-    /* ── FORM FIELDS ── */
-    .field-group { margin-bottom: 20px; }
-    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--off-white); margin-bottom: 8px; letter-spacing: 0.03em; }
-    .req { color: var(--aqua); }
-    .field-hint { font-size: 0.73rem; color: var(--muted); margin-top: 5px; }
-
+    .field-group { margin-bottom: 22px; }
+    .field-label { display: block; font-size: 0.93rem; font-weight: 700; margin-bottom: 8px; }
+    .req { color: var(--teal); }
     .input-unit-wrap { position: relative; display: flex; align-items: center; }
-    .field-input, .field-select, .field-textarea {
-      width: 100%; padding: 13px 16px;
-      background: rgba(11,30,61,0.85);
-      border: 1.5px solid rgba(141,172,200,0.2);
-      border-radius: 9px; color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.875rem; transition: border-color 0.25s;
-      outline: none; appearance: none;
-    }
-    .input-unit-wrap .field-input { padding-right: 76px; }
-    .unit-badge { position: absolute; right: 14px; font-size: 0.74rem; font-weight: 700; color: var(--muted); pointer-events: none; white-space: nowrap; }
-    .field-input::placeholder, .field-textarea::placeholder { color: rgba(141,172,200,0.4); }
-    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--aqua); }
-    .field-input.err, .field-select.err { border-color: #f06060; }
-    .field-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238dacc8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; cursor: pointer;
-    }
-    .field-select option { background: #122850; color: var(--white); }
-    .field-textarea { min-height: 88px; resize: vertical; }
+    .field-input, .field-select, .field-textarea { width: 100%; padding: 14px 16px; background: var(--white); border: 1.5px solid var(--field); border-radius: 12px; color: var(--black); font: 500 1rem 'Montserrat', sans-serif; outline: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .input-unit-wrap .field-input { padding-right: 88px; }
+    .unit-badge { position: absolute; right: 16px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); pointer-events: none; }
+    .field-input::placeholder, .field-textarea::placeholder { color: #66757a; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--black); box-shadow: 0 0 0 3px var(--aqua); }
+    .field-input.err, .field-select.err { border-color: var(--error); }
+    .field-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; cursor: pointer; }
+    .field-textarea { min-height: 96px; resize: vertical; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field-error { font-size: 0.76rem; color: #f06060; margin-top: 5px; display: none; }
+    .field-error { font-size: 0.85rem; font-weight: 600; color: var(--error); margin-top: 6px; display: none; }
+    .step-error { background: #fdeeed; border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; font-weight: 600; color: var(--error); margin-bottom: 18px; display: none; }
+    .sms-consent-label { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; cursor: pointer; }
+    .sms-consent-label input { margin-top: 3px; flex-shrink: 0; accent-color: var(--teal); width: 18px; height: 18px; }
+    .sms-consent-label span { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.6; }
+    .sms-consent-label a { text-decoration: underline; font-weight: 600; }
 
-    /* ── RADIO CHIPS ── */
     .radio-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .radio-chip {
-      padding: 9px 16px; background: rgba(11,30,61,0.8);
-      border: 1.5px solid rgba(141,172,200,0.2); border-radius: 50px;
-      cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--muted);
-      transition: all 0.2s; user-select: none; white-space: nowrap;
-    }
-    .radio-chip:hover { border-color: rgba(0,201,224,0.4); color: var(--off-white); }
-    .radio-chip.selected { border-color: var(--aqua); background: rgba(0,201,224,0.1); color: var(--white); }
-
-    /* ── CONDITIONAL BLOCKS ── */
+    .radio-chip { padding: 11px 20px; border: 2px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 0.93rem; font-weight: 600; user-select: none; }
+    .radio-chip:hover { border-color: var(--black); }
+    .radio-chip.selected { background: var(--black); border-color: var(--black); color: var(--white); }
     .cond-block { display: none; }
     .cond-block.show { display: block; }
-    .cond-divider { border: none; border-top: 1px solid rgba(0,201,224,0.1); margin: 24px 0; }
-    .cond-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua); margin-bottom: 16px; }
+    .cond-divider { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+    .cond-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 16px; }
 
-    /* ── LIVE QUOTE PANEL ── */
-    .quote-panel {
-      margin-top: 28px;
-      border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(0,201,224,0.2);
-    }
-    .quote-panel-header {
-      background: rgba(0,201,224,0.08);
-      padding: 12px 20px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--aqua);
-    }
-    .quote-panel-body { background: rgba(11,30,61,0.6); padding: 0; }
-    .quote-line {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 20px; gap: 16px;
-      border-bottom: 1px solid rgba(0,201,224,0.07);
-      font-size: 0.82rem;
-    }
-    .quote-line:last-child { border-bottom: none; }
-    .quote-line-label { color: var(--muted); }
-    .quote-line-price { color: var(--off-white); font-weight: 600; }
-    .quote-line.total {
-      background: rgba(244,164,10,0.07);
-      border-top: 1px solid rgba(244,164,10,0.2) !important;
-    }
-    .quote-line.total .quote-line-label { color: var(--off-white); font-weight: 700; font-size: 0.88rem; }
-    .quote-line.total .quote-line-price  { color: var(--gold); font-size: 1.15rem; font-weight: 700; }
+    .step-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 28px; }
+    .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 30px; border: 2px solid transparent; border-radius: 999px; font: 700 0.96rem 'Montserrat', sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .btn-primary { background: var(--aqua); color: var(--black); }
+    .btn-primary:hover { background: var(--black); color: var(--white); text-decoration: none; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: var(--white); border-color: var(--black); color: var(--black); }
+    .btn-secondary:hover { background: var(--black); color: var(--white); }
 
-    /* manual quote state */
-    .quote-panel.manual { border-color: rgba(244,164,10,0.35); }
-    .quote-panel.manual .quote-panel-header { background: rgba(244,164,10,0.08); color: var(--gold); }
-    .quote-manual-msg {
-      padding: 18px 20px;
-      font-size: 0.84rem; color: rgba(244,164,10,0.85); line-height: 1.6;
-    }
-    .quote-manual-msg strong { color: var(--gold); }
+    .review-block { margin-bottom: 24px; }
+    .review-block-title { font-weight: 800; margin-bottom: 8px; }
+    .review-rows { background: var(--mist); border-radius: 14px; }
+    .review-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+    .review-row:last-child { border-bottom: 0; }
+    .review-key { color: var(--ink-soft); flex-shrink: 0; }
+    .review-val { font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 
-    /* empty / incomplete state */
-    .quote-empty { padding: 18px 20px; font-size: 0.82rem; color: rgba(141,172,200,0.45); text-align: center; }
+    /* Price reveal */
+    .success-card { background: var(--black); color: var(--white); text-align: center; padding: 56px clamp(22px, 5vw, 44px); border-radius: 28px 28px 120px 28px; }
+    .success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--aqua); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
+    .success-icon svg { width: 32px; height: 32px; stroke: var(--black); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .success-card h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .success-price { font-size: clamp(4rem, 14vw, 6.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--aqua); }
+    .success-note { font-size: 0.93rem; color: var(--foam-soft); margin-top: 8px; }
+    .success-detail { max-width: 44ch; margin: 0 auto 28px; color: var(--foam-soft); }
+    .success-card .btn-primary:hover { background: var(--white); color: var(--black); }
 
-    /* ── ERROR BANNER ── */
-    .step-error {
-      background: rgba(240,96,96,0.09); border: 1px solid rgba(240,96,96,0.28);
-      border-radius: 8px; padding: 12px 16px; font-size: 0.8rem; color: #f08080;
-      margin-bottom: 18px; display: none;
-    }
-
-    /* ── BUTTONS ── */
-    .step-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 28px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 32px; background: var(--gold); color: var(--navy);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-      border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s;
-    }
-    .btn-primary:hover { background: #ffc94d; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(244,164,10,0.28); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 26px; background: transparent; color: var(--muted);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-      border: 1.5px solid rgba(141,172,200,0.22); border-radius: 50px; cursor: pointer; transition: all 0.3s;
-    }
-    .btn-secondary:hover { border-color: var(--muted); color: var(--white); }
-
-    /* ── REVIEW ── */
-    .review-block { margin-bottom: 22px; }
-    .review-block-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua); margin-bottom: 10px; }
-    .review-rows { background: rgba(11,30,61,0.6); border: 1px solid rgba(0,201,224,0.12); border-radius: 10px; overflow: hidden; }
-    .review-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 11px 16px; gap: 16px; border-bottom: 1px solid rgba(0,201,224,0.07); }
-    .review-row:last-child { border-bottom: none; }
-    .review-key { font-size: 0.8rem; font-weight: 600; color: var(--muted); flex-shrink: 0; }
-    .review-val { font-size: 0.82rem; color: var(--off-white); text-align: right; }
-    .review-row.total-row { background: rgba(244,164,10,0.07); border-top: 1px solid rgba(244,164,10,0.2) !important; }
-    .review-row.total-row .review-key { color: var(--off-white); font-size: 0.9rem; }
-    .review-row.total-row .review-val { color: var(--gold); font-size: 1.05rem; font-weight: 700; }
-    .review-manual-banner {
-      background: rgba(244,164,10,0.08); border: 1px solid rgba(244,164,10,0.3);
-      border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;
-      font-size: 0.85rem; color: rgba(244,164,10,0.9); line-height: 1.6;
-    }
-    .review-disclaimer { font-size: 0.76rem; color: rgba(141,172,200,0.55); text-align: center; margin-top: 14px; line-height: 1.6; }
-
-    /* ── SUCCESS ── */
-    .success-card { text-align: center; padding: 60px 32px; background: rgba(14,34,69,0.7); border: 1px solid rgba(0,201,224,0.15); border-radius: 16px; }
-    .success-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(0,201,224,0.1); border: 2px solid rgba(0,201,224,0.3); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
-    .success-icon svg { width: 34px; height: 34px; stroke: var(--aqua); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .success-card h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 12px; }
-    .success-card p { font-size: 0.9rem; color: var(--muted); max-width: 420px; margin: 0 auto 28px; line-height: 1.75; }
-    .success-detail { background: rgba(0,201,224,0.06); border: 1px solid rgba(0,201,224,0.15); border-radius: 10px; padding: 18px 24px; max-width: 380px; margin: 0 auto 28px; font-size: 0.82rem; color: var(--muted); text-align: left; line-height: 1.7; }
-    .success-detail strong { color: var(--off-white); }
-
-    /* ── FOOTER ── */
-    footer { background: #060f1c; border-top: 1px solid rgba(0,201,224,0.1); padding: 28px clamp(20px,5vw,60px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer p { font-size: 0.8rem; color: rgba(141,172,200,0.45); }
-    footer .footer-links { display: flex; gap: 20px; }
-    footer .footer-links a { font-size: 0.8rem; color: rgba(141,172,200,0.45); }
-    footer .footer-links a:hover { color: var(--aqua); }
-
-    @media (max-width: 540px) {
-      .services-grid { grid-template-columns: 1fr; }
-      .field-row { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      nav { height: 78px; }
+      .nav-logo img { height: 66px; }
+      .services-grid, .field-row { grid-template-columns: 1fr; }
+      .field-row { gap: 0; }
+      .step-card { padding: 22px 18px; }
       .step-actions { flex-direction: column-reverse; }
-      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .progress-line { margin: 0 4px 24px; }
+      .progress-step-label { font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -322,7 +164,7 @@
 
   <nav>
     <a href="index.html" class="nav-logo">
-      <img src="arnos-logo.jpg" alt="Arno's Exterior Cleaning" />
+      <img src="orca-logo.png" alt="Orca Exterior Cleaning" />
     </a>
     <a href="index.html" class="nav-back">
       <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -331,9 +173,12 @@
   </nav>
 
   <div class="page-hero">
-    <span class="label">Instant Estimate</span>
     <h1>Get a Free Quote</h1>
     <p>Enter your measurements and see your price instantly — no waiting, no back-and-forth.</p>
+    <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--aqua)" d="M0 92 C260 10 520 6 800 58 C1050 104 1260 96 1440 22 L1440 60 C1240 118 1040 128 790 84 C520 38 250 44 0 122 Z"/>
+      <path fill="var(--white)" d="M0 116 C250 40 520 34 790 80 C1040 124 1240 114 1440 54 L1440 141 L0 141 Z"/>
+    </svg>
   </div>
 
   <div class="progress-wrapper">
@@ -562,10 +407,10 @@
           <label class="field-label" for="c-phone">Phone Number <span class="req">*</span></label>
           <input type="tel" id="c-phone" class="field-input" placeholder="(262) 000-0000" />
           <div class="field-error" id="err-phone">Please enter a phone number.</div>
-          <label class="sms-consent-label" style="display:flex;align-items:flex-start;gap:10px;margin-top:10px;cursor:pointer;">
-            <input type="checkbox" id="sms-consent" style="margin-top:3px;flex-shrink:0;accent-color:#00C9E0;width:15px;height:15px;" />
-            <span style="font-size:0.75rem;color:rgba(141,172,200,0.7);line-height:1.6;">
-              I agree to receive text messages from Arno's Exterior Cleaning about my quote, booking, and scheduling at the number provided. Msg frequency varies. Msg&amp;data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html" style="color:var(--aqua);text-decoration:underline;">Privacy Policy</a> and <a href="tos.html" style="color:var(--aqua);text-decoration:underline;">Terms</a>.
+          <label class="sms-consent-label">
+            <input type="checkbox" id="sms-consent" />
+            <span>
+              I agree to receive text messages from Orca Exterior Cleaning about my quote, booking, and scheduling at the number provided. Msg frequency varies. Msg&amp;data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="tos.html">Terms</a>.
             </span>
           </label>
         </div>
@@ -637,7 +482,7 @@
   </div>
 
   <footer>
-    <p>&copy; <span id="yr"></span> Arno's Exterior Cleaning. All rights reserved.</p>
+    <p>&copy; <span id="yr"></span> Orca Exterior Cleaning. All rights reserved.</p>
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
       <a href="tos.html">Terms of Service</a>
@@ -1020,7 +865,7 @@
         : `  TOTAL: $${result.total}${computeRawTotal(inputs) < 200 ? ' (minimum applied)' : ''}`;
 
       const msgBody = `
-NEW QUOTE REQUEST — Arno's Website
+NEW QUOTE REQUEST — Orca Exterior Cleaning Website
 ${'═'.repeat(46)}
 
 CUSTOMER
@@ -1044,7 +889,7 @@ NOTES
   ${notes}
 
 ${'─'.repeat(46)}
-Auto-generated by the Arno's website.
+Auto-generated by the Orca Exterior Cleaning website.
 Final pricing confirmed after on-site assessment.
 `.trim();
 
@@ -1053,7 +898,7 @@ Final pricing confirmed after on-site assessment.
           ? `Custom Quote Needed — ${first} ${last}`
           : `New Quote Request — ${first} ${last} ($${result.total})`,
         message:   msgBody,
-        to_name:   'Arno's Team',
+        to_name:   'Orca Exterior Cleaning Team',
         from_name: `${first} ${last}`,
         reply_to:  email,
       };
@@ -1084,20 +929,20 @@ Final pricing confirmed after on-site assessment.
 
       const rawTotal = computeRawTotal(buildInputs());
       const minNote  = (!result.manualQuoteRequired && rawTotal > 0 && rawTotal < 200)
-        ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">$200 minimum applied</div>` : '';
+        ? `<div class="success-note">$200 minimum applied</div>` : '';
 
       if (result.manualQuoteRequired) {
         document.getElementById('success-headline').textContent = 'Custom Quote Requested';
         document.getElementById('success-price-block').innerHTML =
-          `<div style="font-size:2.8rem;font-weight:800;color:var(--gold);letter-spacing:-1px;">TBD</div>
-           <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">${result.manualQuoteReason}</div>`;
+          `<div class="success-price">TBD</div>
+           <div class="success-note">${result.manualQuoteReason}</div>`;
         document.getElementById('success-detail').innerHTML =
           `Our team will review your job details and send you a tailored price within 24 hours.`;
       } else {
         document.getElementById('success-headline').textContent = 'Your Instant Quote';
         document.getElementById('success-price-block').innerHTML =
-          `<div style="font-size:3.2rem;font-weight:800;color:var(--aqua);letter-spacing:-1px;">$${result.total}</div>
-           <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Estimated Total</div>${minNote}`;
+          `<div class="success-price">$${result.total}</div>
+           <div class="success-note">Estimated Total</div>${minNote}`;
         document.getElementById('success-detail').innerHTML =
           `We've received your request, ${firstName}. We'll confirm this price and reach out within 24 hours to schedule your appointment.`;
       }
@@ -1112,7 +957,7 @@ Final pricing confirmed after on-site assessment.
       document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
       document.getElementById('step-' + n).classList.add('active');
       updateProgress(n);
-      window.scrollTo({ top: document.querySelector('.progress-wrapper').offsetTop - 10, behavior: 'smooth' });
+      window.scrollTo({ top: document.querySelector('.progress-wrapper').offsetTop - document.querySelector('nav').offsetHeight, behavior: 'smooth' });
     }
 
     function updateProgress(n) {
