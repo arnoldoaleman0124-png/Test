@@ -3,11 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | Orca Exterior Cleaning</title>
-  <meta name="description" content="Privacy Policy for Orca Exterior Cleaning, serving Ozaukee County, Wisconsin." />
+  <title>Get a Free Quote | Orca Exterior Cleaning</title>
+  <meta name="description" content="Get an instant price estimate from Orca Exterior Cleaning. Enter your measurements and get a quote in seconds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+  ══════════════════════════════════════════════════════
+  EMAIL SETUP (one-time, ~5 minutes)
+  ══════════════════════════════════════════════════════
+  1. Go to https://www.emailjs.com and create a free account
+  2. Click "Email Services" → Add New Service → choose Gmail
+     • Sign in with contact@aquanovapw.com
+     • Note the Service ID (e.g. "service_abc123")
+  3. Click "Email Templates" → Create New Template
+     • Set "To Email" to: contact@aquanovapw.com
+     • Set Subject to:    {{subject}}
+     • Set Content to:    {{message}}
+     • Save and note the Template ID (e.g. "template_xyz456")
+  4. Account (top right) → API Keys → copy your Public Key
+  5. Paste all three into the constants below
+  ══════════════════════════════════════════════════════
+  -->
+
   <style>
     /* Colors sampled from the Orca logo */
     :root {
@@ -43,26 +62,102 @@
     footer { border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: var(--ink-soft); }
     footer .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
-    .content-wrap { max-width: 800px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 40px) 96px; }
-    .section { margin-bottom: 48px; }
-    .section h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 3px solid var(--black); }
-    .section h3 { font-size: 1.02rem; font-weight: 700; margin: 22px 0 8px; }
-    .section p, .section li { color: var(--ink-soft); font-size: 0.97rem; }
-    .section p { margin-bottom: 14px; }
-    .section strong { color: var(--black); }
-    .section p a, .section li a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-    .section ul { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
-    .section ul li { padding-left: 22px; position: relative; }
-    .section ul li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); }
-    .highlight-box, .warning-box { background: var(--mist); border-radius: 18px; padding: 24px 28px; margin-bottom: 44px; }
-    .warning-box { margin: 18px 0; }
-    .section .warning-box p { margin: 0; color: var(--black); font-weight: 500; }
-    .contact-block { background: var(--black); border-radius: 28px 28px 90px 28px; padding: 36px clamp(24px, 5vw, 44px); margin: 56px 0 0; }
-    .contact-block h2 { color: var(--white); border-color: var(--aqua); }
-    .contact-block p { color: var(--foam-soft); margin-bottom: 6px; overflow-wrap: anywhere; }
-    .contact-block strong { color: var(--white); }
-    .contact-block p a { color: var(--aqua); }
-    @media (max-width: 600px) { nav { height: 78px; } .nav-logo img { height: 66px; } }
+    /* Progress */
+    .progress-wrapper { padding: 20px var(--pad) 0; }
+    .progress-steps { display: flex; align-items: center; max-width: 620px; margin: 0 auto; }
+    .progress-step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .progress-step-circle { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--field); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); transition: background 0.3s, border-color 0.3s, color 0.3s; }
+    .progress-step.active .progress-step-circle { border-color: var(--black); background: var(--black); color: var(--white); }
+    .progress-step.done .progress-step-circle { border-color: var(--aqua); background: var(--aqua); color: var(--black); }
+    .progress-step-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+    .progress-step.active .progress-step-label { color: var(--black); font-weight: 700; }
+    .progress-line { flex: 1; height: 3px; background: var(--line); margin: 0 10px 26px; position: relative; }
+    .progress-line-fill { position: absolute; inset: 0 auto 0 0; background: var(--aqua); width: 0; transition: width 0.4s ease; }
+
+    /* Form */
+    .form-outer { max-width: 720px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 32px) 96px; }
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .step-header-bar { background: var(--black); color: var(--white); border-radius: 22px 22px 0 0; padding: 20px 28px; font-size: 1.15rem; font-weight: 700; }
+    .step-card { border: 1px solid var(--line); border-top: 5px solid var(--aqua); border-radius: 0 0 22px 22px; padding: 28px; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .service-toggle { display: flex; align-items: center; gap: 12px; padding: 18px 16px; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; user-select: none; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    .service-toggle:hover { border-color: var(--black); }
+    .service-toggle.selected { background: var(--black); border-color: var(--black); color: var(--white); }
+    .svc-check { width: 24px; height: 24px; border: 2px solid var(--field); border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .service-toggle.selected .svc-check { background: var(--aqua); border-color: var(--aqua); }
+    .svc-check svg { width: 14px; height: 14px; stroke: var(--black); fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .service-toggle.selected .svc-check svg { opacity: 1; }
+    .svc-label { font-weight: 600; line-height: 1.3; }
+    .pricing-note, .field-hint, .review-disclaimer { font-size: 0.85rem; color: var(--ink-soft); }
+    .field-hint { margin-top: 6px; }
+    .review-disclaimer { text-align: center; }
+
+    .field-group { margin-bottom: 22px; }
+    .field-label { display: block; font-size: 0.93rem; font-weight: 700; margin-bottom: 8px; }
+    .req { color: var(--teal); }
+    .input-unit-wrap { position: relative; display: flex; align-items: center; }
+    .field-input, .field-select, .field-textarea { width: 100%; padding: 14px 16px; background: var(--white); border: 1.5px solid var(--field); border-radius: 12px; color: var(--black); font: 500 1rem 'Montserrat', sans-serif; outline: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .input-unit-wrap .field-input { padding-right: 88px; }
+    .unit-badge { position: absolute; right: 16px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); pointer-events: none; }
+    .field-input::placeholder, .field-textarea::placeholder { color: #66757a; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--black); box-shadow: 0 0 0 3px var(--aqua); }
+    .field-input.err, .field-select.err { border-color: var(--error); }
+    .field-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; cursor: pointer; }
+    .field-textarea { min-height: 96px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-error { font-size: 0.85rem; font-weight: 600; color: var(--error); margin-top: 6px; display: none; }
+    .step-error { background: #fdeeed; border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; font-weight: 600; color: var(--error); margin-bottom: 18px; display: none; }
+    .sms-consent-label { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; cursor: pointer; }
+    .sms-consent-label input { margin-top: 3px; flex-shrink: 0; accent-color: var(--teal); width: 18px; height: 18px; }
+    .sms-consent-label span { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.6; }
+    .sms-consent-label a { text-decoration: underline; font-weight: 600; }
+
+    .radio-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .radio-chip { padding: 11px 20px; border: 2px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 0.93rem; font-weight: 600; user-select: none; }
+    .radio-chip:hover { border-color: var(--black); }
+    .radio-chip.selected { background: var(--black); border-color: var(--black); color: var(--white); }
+    .cond-block { display: none; }
+    .cond-block.show { display: block; }
+    .cond-divider { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+    .cond-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 16px; }
+
+    .step-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 28px; }
+    .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 30px; border: 2px solid transparent; border-radius: 999px; font: 700 0.96rem 'Montserrat', sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .btn-primary { background: var(--aqua); color: var(--black); }
+    .btn-primary:hover { background: var(--black); color: var(--white); text-decoration: none; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: var(--white); border-color: var(--black); color: var(--black); }
+    .btn-secondary:hover { background: var(--black); color: var(--white); }
+
+    .review-block { margin-bottom: 24px; }
+    .review-block-title { font-weight: 800; margin-bottom: 8px; }
+    .review-rows { background: var(--mist); border-radius: 14px; }
+    .review-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+    .review-row:last-child { border-bottom: 0; }
+    .review-key { color: var(--ink-soft); flex-shrink: 0; }
+    .review-val { font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+
+    /* Price reveal */
+    .success-card { background: var(--black); color: var(--white); text-align: center; padding: 56px clamp(22px, 5vw, 44px); border-radius: 28px 28px 120px 28px; }
+    .success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--aqua); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
+    .success-icon svg { width: 32px; height: 32px; stroke: var(--black); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .success-card h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .success-price { font-size: clamp(4rem, 14vw, 6.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--aqua); }
+    .success-note { font-size: 0.93rem; color: var(--foam-soft); margin-top: 8px; }
+    .success-detail { max-width: 44ch; margin: 0 auto 28px; color: var(--foam-soft); }
+    .success-card .btn-primary:hover { background: var(--white); color: var(--black); }
+
+    @media (max-width: 600px) {
+      nav { height: 78px; }
+      .nav-logo img { height: 66px; }
+      .services-grid, .field-row { grid-template-columns: 1fr; }
+      .field-row { gap: 0; }
+      .step-card { padding: 22px 18px; }
+      .step-actions { flex-direction: column-reverse; }
+      .progress-line { margin: 0 4px 24px; }
+      .progress-step-label { font-size: 0.72rem; }
+    }
   </style>
 </head>
 <body>
@@ -78,138 +173,316 @@
   </nav>
 
   <div class="page-hero">
-    <h1>Privacy Policy</h1>
-    <p>Last updated: <span id="lastUpdated"></span></p>
+    <h1>Get a Free Quote</h1>
+    <p>Enter your measurements and see your price instantly — no waiting, no back-and-forth.</p>
     <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
       <path fill="var(--aqua)" d="M0 92 C260 10 520 6 800 58 C1050 104 1260 96 1440 22 L1440 60 C1240 118 1040 128 790 84 C520 38 250 44 0 122 Z"/>
       <path fill="var(--white)" d="M0 116 C250 40 520 34 790 80 C1040 124 1240 114 1440 54 L1440 141 L0 141 Z"/>
     </svg>
   </div>
 
-  <div class="content-wrap">
+  <div class="progress-wrapper">
+    <div class="progress-steps">
+      <div class="progress-step active" id="ps-1">
+        <div class="progress-step-circle">1</div>
+        <span class="progress-step-label">Services</span>
+      </div>
+      <div class="progress-line"><div class="progress-line-fill" id="pl-1"></div></div>
+      <div class="progress-step" id="ps-2">
+        <div class="progress-step-circle">2</div>
+        <span class="progress-step-label">Measurements</span>
+      </div>
+      <div class="progress-line"><div class="progress-line-fill" id="pl-2"></div></div>
+      <div class="progress-step" id="ps-3">
+        <div class="progress-step-circle">3</div>
+        <span class="progress-step-label">Contact</span>
+      </div>
+      <div class="progress-line"><div class="progress-line-fill" id="pl-3"></div></div>
+      <div class="progress-step" id="ps-4">
+        <div class="progress-step-circle">4</div>
+        <span class="progress-step-label">Review</span>
+      </div>
+    </div>
+  </div>
 
-    <div class="highlight-box">
-      <p>Orca Exterior Cleaning ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or use our services. Please read this policy carefully.</p>
+  <div class="form-outer">
+
+    <!-- ════ STEP 1 — Services ════ -->
+    <div class="form-step active" id="step-1">
+      <div class="step-header-bar">Select Services</div>
+      <div class="step-card">
+        <div class="step-error" id="err-s1">Please select at least one service to continue.</div>
+        <div class="services-grid">
+
+          <div class="service-toggle" data-svc="houseWash" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">House &amp; Siding Wash</span>
+            </div>
+          </div>
+
+          <div class="service-toggle" data-svc="driveway" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">Driveway Cleaning</span>
+            </div>
+          </div>
+
+          <div class="service-toggle" data-svc="deck" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">Deck Cleaning</span>
+            </div>
+          </div>
+
+          <div class="service-toggle" data-svc="fence" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">Fence Cleaning</span>
+            </div>
+          </div>
+
+          <div class="service-toggle" data-svc="gutterCleaning" onclick="toggleSvc(this)">
+            <div class="svc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-info">
+              <span class="svc-label">Gutter Cleaning</span>
+            </div>
+          </div>
+
+        </div>
+        <p class="pricing-note">Houses over 5,000 sq ft or 4+ stories receive a custom quote</p>
+        <div class="step-actions">
+          <button class="btn-primary" onclick="s1Next()">
+            Continue
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <h2>1. Information We Collect</h2>
-      <h3>Information You Provide Directly</h3>
-      <p>When you interact with us — whether by booking an appointment, contacting us, or submitting an inquiry — we may collect:</p>
-      <ul>
-        <li>Full name</li>
-        <li>Email address</li>
-        <li>Phone number</li>
-        <li>Property address or service location</li>
-        <li>Messages or notes you include with your request</li>
-      </ul>
+    <!-- ════ STEP 2 — Measurements ════ -->
+    <div class="form-step" id="step-2">
+      <div class="step-header-bar">Property Measurements</div>
+      <div class="step-card">
+        <div class="step-error" id="err-s2">Please fill in all required measurements above.</div>
 
-      <h3>Information Collected Automatically</h3>
-      <p>When you visit our website, certain information may be collected automatically through standard web technologies, including:</p>
-      <ul>
-        <li>IP address and approximate geographic location</li>
-        <li>Browser type and version</li>
-        <li>Pages visited and time spent on each page</li>
-        <li>Referring website or search query</li>
-        <li>Device type (desktop, mobile, tablet)</li>
-      </ul>
+        <div class="field-group">
+          <label class="field-label" for="prop-addr">Property Address <span class="req">*</span></label>
+          <input type="text" id="prop-addr" class="field-input" placeholder="123 Main St, Mequon, WI 53092" />
+          <div class="field-error" id="err-addr">Please enter the service address.</div>
+        </div>
 
-      <h3>Information from Third-Party Services</h3>
-      <p>Our website uses Google Fonts to display typography. Google Fonts may log basic request data (such as your IP address) as described in Google's Privacy Policy. We do not integrate any third-party scheduling tools or chat platforms that collect your personal information.</p>
+        <!-- House Wash -->
+        <div class="cond-block" id="cond-houseWash">
+          <hr class="cond-divider" />
+          <div class="cond-title">House &amp; Siding Wash</div>
+          <div class="field-group">
+            <label class="field-label" for="meas-house">Home Square Footage <span class="req">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="meas-house" class="field-input" placeholder="e.g. 2200" min="1" oninput="recalculate()" />
+              <span class="unit-badge">sq ft</span>
+            </div>
+            <div class="field-error" id="err-house">Please enter your home's square footage.</div>
+            <div class="field-hint">Use your home's total square footage (living area). Estimate is fine — we confirm on-site.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Number of Stories <span class="req">*</span></label>
+            <div class="radio-chips" id="stories-chips">
+              <div class="radio-chip" data-stories="1" onclick="pickStories(this)">1 Story</div>
+              <div class="radio-chip" data-stories="2" onclick="pickStories(this)">2 Stories</div>
+              <div class="radio-chip" data-stories="3" onclick="pickStories(this)">3 Stories</div>
+              <div class="radio-chip" data-stories="4" onclick="pickStories(this)">4+ Stories</div>
+            </div>
+            <div class="field-error" id="err-stories">Please select the number of stories.</div>
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="siding-mat">Siding Material</label>
+            <select id="siding-mat" class="field-select">
+              <option value="">Please select…</option>
+              <option>Vinyl</option>
+              <option>Brick</option>
+              <option>Stucco</option>
+              <option>Hardi Plank / Fiber Cement</option>
+              <option>Wood / Cedar Shake</option>
+              <option>Aluminum</option>
+              <option>Not Sure</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Driveway -->
+        <div class="cond-block" id="cond-driveway">
+          <hr class="cond-divider" />
+          <div class="cond-title">Driveway Cleaning</div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="meas-driveway">Driveway Area <span class="req">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="meas-driveway" class="field-input" placeholder="e.g. 500" min="1" oninput="recalculate()" />
+              <span class="unit-badge">sq ft</span>
+            </div>
+            <div class="field-error" id="err-driveway">Please enter the driveway area.</div>
+          </div>
+        </div>
+
+        <!-- Deck -->
+        <div class="cond-block" id="cond-deck">
+          <hr class="cond-divider" />
+          <div class="cond-title">Deck Cleaning</div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="meas-deck">Deck Area <span class="req">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="meas-deck" class="field-input" placeholder="e.g. 300" min="1" oninput="recalculate()" />
+              <span class="unit-badge">sq ft</span>
+            </div>
+            <div class="field-error" id="err-deck">Please enter the deck area.</div>
+            <div class="field-hint">We clean bare wood decks only — not painted or sealed surfaces.</div>
+          </div>
+        </div>
+
+        <!-- Fence -->
+        <div class="cond-block" id="cond-fence">
+          <hr class="cond-divider" />
+          <div class="cond-title">Fence Cleaning</div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="meas-fence">Fence Length <span class="req">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="meas-fence" class="field-input" placeholder="e.g. 150" min="1" oninput="recalculate()" />
+              <span class="unit-badge">linear ft</span>
+            </div>
+            <div class="field-error" id="err-fence">Please enter the fence length.</div>
+          </div>
+        </div>
+
+        <!-- Gutter Cleaning -->
+        <div class="cond-block" id="cond-gutterCleaning">
+          <hr class="cond-divider" />
+          <div class="cond-title">Gutter Cleaning</div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">Number of Stories <span class="req">*</span></label>
+            <div class="radio-chips" id="gutter-stories-chips">
+              <div class="radio-chip" data-gutter-stories="1" onclick="pickGutterStories(this)">1 Story</div>
+              <div class="radio-chip" data-gutter-stories="2" onclick="pickGutterStories(this)">2 Stories</div>
+              <div class="radio-chip" data-gutter-stories="3" onclick="pickGutterStories(this)">3+ Stories</div>
+            </div>
+            <div class="field-error" id="err-gutter-stories">Please select the number of stories.</div>
+          </div>
+        </div>
+
+        <hr class="cond-divider" />
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label" for="extra-notes">Additional Notes</label>
+          <textarea id="extra-notes" class="field-textarea" placeholder="Heavy staining, HOA requirements, hard-to-reach areas, or anything else we should know…"></textarea>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-secondary" onclick="goStep(1)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button class="btn-primary" onclick="s2Next()">
+            Continue
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <h2>2. How We Use Your Information</h2>
-      <p>We use the information we collect for the following purposes:</p>
-      <ul>
-        <li>To schedule and confirm service appointments</li>
-        <li>To respond to inquiries, quotes, or customer service requests</li>
-        <li>To send appointment reminders or follow-up communications</li>
-        <li>To improve our website and the quality of our services</li>
-        <li>To comply with applicable laws and regulations</li>
-      </ul>
-      <p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes.</p>
+    <!-- ════ STEP 3 — Contact ════ -->
+    <div class="form-step" id="step-3">
+      <div class="step-header-bar">Contact Information</div>
+      <div class="step-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="c-first">First Name <span class="req">*</span></label>
+            <input type="text" id="c-first" class="field-input" placeholder="First Name" />
+            <div class="field-error" id="err-first">Required.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="c-last">Last Name <span class="req">*</span></label>
+            <input type="text" id="c-last" class="field-input" placeholder="Last Name" />
+            <div class="field-error" id="err-last">Required.</div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="c-phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="c-phone" class="field-input" placeholder="(262) 000-0000" />
+          <div class="field-error" id="err-phone">Please enter a phone number.</div>
+          <label class="sms-consent-label">
+            <input type="checkbox" id="sms-consent" />
+            <span>
+              I agree to receive text messages from Orca Exterior Cleaning about my quote, booking, and scheduling at the number provided. Msg frequency varies. Msg&amp;data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="tos.html">Terms</a>.
+            </span>
+          </label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="c-email">Email Address <span class="req">*</span></label>
+          <input type="email" id="c-email" class="field-input" placeholder="you@example.com" />
+          <div class="field-error" id="err-email">Please enter a valid email.</div>
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label" for="c-heard">How Did You Hear About Us?</label>
+          <select id="c-heard" class="field-select">
+            <option value="">Please select…</option>
+            <option>Google Search</option>
+            <option>Facebook / Instagram</option>
+            <option>Nextdoor</option>
+            <option>Friend or Neighbor Referral</option>
+            <option>Saw Our Truck / Sign</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="step-actions">
+          <button class="btn-secondary" onclick="goStep(2)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button class="btn-primary" onclick="s3Next()">
+            Review My Quote
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <h2>3. How We Share Your Information</h2>
-      <p>We may share your information only in the following limited circumstances:</p>
-      <ul>
-        <li><strong>Service providers:</strong> Third-party tools we use to operate our business (such as our email delivery provider) may process your data as described in their own privacy policies.</li>
-        <li><strong>Legal requirements:</strong> We may disclose information if required by law, court order, or to protect the rights and safety of Orca, our customers, or the public.</li>
-        <li><strong>Business transfer:</strong> In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction.</li>
-      </ul>
+    <!-- ════ STEP 4 — Review ════ -->
+    <div class="form-step" id="step-4">
+      <div class="step-header-bar">Your Quote Summary</div>
+      <div class="step-card">
+        <div id="review-content"></div>
+        <p class="review-disclaimer">Everything look right? Click below to generate your instant quote.</p>
+        <div class="step-actions" style="margin-top:20px;">
+          <button class="btn-secondary" onclick="goStep(3)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button class="btn-primary" id="submit-btn" onclick="submitQuote()">
+            Get My Instant Quote
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <h2>4. Cookies & Tracking Technologies</h2>
-      <p>Our website may use cookies or similar tracking technologies to enhance your browsing experience. Cookies are small text files stored on your device. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent; however, some features of our website may not function properly without cookies.</p>
-      <p>Third-party services such as Google Fonts may set their own cookies or log request data. We do not control those and recommend reviewing Google's Privacy Policy for details.</p>
-    </div>
-
-    <div class="section">
-      <h2>5. Data Retention</h2>
-      <p>We retain your personal information only for as long as necessary to fulfill the purposes outlined in this policy, or as required by law. Appointment and service records may be retained for up to three (3) years for business and accounting purposes. You may request deletion of your data at any time by contacting us directly.</p>
-    </div>
-
-    <div class="section">
-      <h2>6. Your Rights</h2>
-      <p>Depending on your location, you may have the following rights regarding your personal data:</p>
-      <ul>
-        <li><strong>Access:</strong> Request a copy of the personal information we hold about you.</li>
-        <li><strong>Correction:</strong> Request that we correct inaccurate or incomplete information.</li>
-        <li><strong>Deletion:</strong> Request that we delete your personal information, subject to certain legal exceptions.</li>
-        <li><strong>Opt-out:</strong> Opt out of receiving marketing communications from us at any time by replying "STOP" to any text message or clicking "unsubscribe" in any email.</li>
-      </ul>
-      <p>To exercise any of these rights, please contact us using the information below.</p>
-    </div>
-
-    <div class="section">
-      <h2>7. SMS &amp; Text Message Communications</h2>
-      <p>By calling or texting Orca Exterior Cleaning at <a href="tel:+12623336556">(262) 333-6556</a>, or by checking the SMS consent box on our quote form, you consent to receive text messages from us regarding your service request, including scheduling confirmations, appointment reminders, and follow-up communications.</p>
-      <ul>
-        <li><strong>Opt-in:</strong> Consent is given when you contact us by phone or text, or when you check the SMS consent checkbox on our quote/booking form.</li>
-        <li><strong>Message frequency:</strong> Message frequency varies based on your service requests and interactions with us.</li>
-        <li><strong>Rates:</strong> Message and data rates may apply depending on your mobile carrier and plan.</li>
-        <li><strong>Opt-out:</strong> Reply <strong>STOP</strong> to any text message at any time to unsubscribe from future text messages. After opting out, you will receive a single confirmation message.</li>
-        <li><strong>Help:</strong> Reply <strong>HELP</strong> to any text message for assistance, or contact us directly at <a href="tel:+12623336556">(262) 333-6556</a> or <a href="mailto:contact@aquanovapw.com">contact@aquanovapw.com</a>.</li>
-      </ul>
-      <p><strong>Your mobile phone number and SMS opt-in data are used solely to respond to your service request and will never be sold, rented, or shared with third parties or affiliates for marketing purposes.</strong> This consent is not a condition of purchasing any goods or services.</p>
-    </div>
-
-    <div class="section">
-      <h2>8. Children's Privacy</h2>
-      <p>Our website and services are not directed to individuals under the age of 13. We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a child, please contact us immediately and we will promptly delete it.</p>
-    </div>
-
-    <div class="section">
-      <h2>9. Security</h2>
-      <p>We take reasonable administrative, technical, and physical measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
-    </div>
-
-    <div class="section">
-      <h2>10. Third-Party Links</h2>
-      <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of those sites. We encourage you to review the privacy policies of any third-party sites you visit.</p>
-    </div>
-
-    <div class="section">
-      <h2>11. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time to reflect changes in our practices or applicable law. When we make material changes, we will update the "Last updated" date at the top of this page. Your continued use of our website after such changes constitutes your acceptance of the revised policy.</p>
-    </div>
-
-    <div class="section contact-block">
-      <h2>12. Contact Us</h2>
-      <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
-      <p style="margin-top:14px;"><strong>Orca Exterior Cleaning</strong></p>
-      <p>Ozaukee County, Wisconsin</p>
-      <p>Email: <a href="mailto:contact@aquanovapw.com">contact@aquanovapw.com</a></p>
-      <p>Phone: <a href="tel:+12623336556">(262) 333-6556</a></p>
+    <!-- ════ SUCCESS ════ -->
+    <div class="form-step" id="step-success">
+      <div class="success-card">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 id="success-headline">Your Instant Quote</h2>
+        <div id="success-price-block" style="margin:20px auto 24px;"></div>
+        <div class="success-detail" id="success-detail"></div>
+        <a href="index.html" class="btn-primary" style="text-decoration:none;margin:0 auto;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Home
+        </a>
+      </div>
     </div>
 
   </div>
 
   <footer>
-    <p>&copy; <span id="year"></span> Orca Exterior Cleaning &mdash; <a href="tel:+12623336556">(262) 333-6556</a> &mdash; All rights reserved.</p>
+    <p>&copy; <span id="yr"></span> Orca Exterior Cleaning. All rights reserved.</p>
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
       <a href="tos.html">Terms of Service</a>
@@ -217,10 +490,500 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const d = new Date();
-    document.getElementById('lastUpdated').textContent = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ══ EMAIL CREDENTIALS — replace after EmailJS setup ══ */
+    const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+    /* ══ STATE ══ */
+    const S = {
+      services: new Set(),
+      stories: null,        // numeric: 1, 2, 3, or 4 (house wash)
+      gutterStories: null,  // numeric: 1, 2, or 3 (gutter cleaning)
+    };
+
+    /* ══════════════════════════════════════════════════════
+       PRICING FUNCTION (exact logic as specified)
+    ══════════════════════════════════════════════════════ */
+    function houseWashBase(sqft) {
+      if (sqft <= 1500) return 200;
+      if (sqft <= 2000) return 265;
+      if (sqft <= 2500) return 340;
+      if (sqft <= 3000) return 415;
+      if (sqft <= 3500) return 490;
+      if (sqft <= 4000) return 565;
+      if (sqft <= 4500) return 640;
+      return 715;
+    }
+
+    function calculateQuote(inputs) {
+      let total = 0;
+      let manualQuoteRequired = false;
+      let manualQuoteReason = "";
+
+      // House wash
+      if (inputs.services.includes("houseWash")) {
+        const sqft = inputs.houseSqft;
+
+        if (sqft > 5000) {
+          manualQuoteRequired = true;
+          manualQuoteReason = "Houses over 5,000 sq ft require a custom quote.";
+        } else if (sqft <= 1500) { total += 200; }
+        else if (sqft <= 2000)   { total += 265; }
+        else if (sqft <= 2500)   { total += 340; }
+        else if (sqft <= 3000)   { total += 415; }
+        else if (sqft <= 3500)   { total += 490; }
+        else if (sqft <= 4000)   { total += 565; }
+        else if (sqft <= 4500)   { total += 640; }
+        else if (sqft <= 5000)   { total += 715; }
+
+        // Stories surcharge
+        if (inputs.stories === 2) {
+          total += 75;
+        } else if (inputs.stories === 3) {
+          total += 200;
+        } else if (inputs.stories >= 4) {
+          manualQuoteRequired = true;
+          manualQuoteReason = "4+ story homes require a custom quote.";
+        }
+      }
+
+      // Driveway
+      if (inputs.services.includes("driveway")) {
+        total += inputs.drivewaySqft * 0.20;
+      }
+
+      // Deck
+      if (inputs.services.includes("deck")) {
+        total += inputs.deckSqft * 0.45;
+      }
+
+      // Fence
+      if (inputs.services.includes("fence")) {
+        total += inputs.fenceLinearFt * 1.50;
+      }
+
+      // Gutter Cleaning
+      if (inputs.services.includes("gutterCleaning")) {
+        const gs = inputs.gutterStories;
+        if (gs === 1)      total += 150;
+        else if (gs === 2) total += 250;
+        else if (gs >= 3) {
+          manualQuoteRequired = true;
+          manualQuoteReason = "3+ story gutter cleaning requires a custom quote.";
+        }
+      }
+
+      // Minimum job price
+      if (total < 200 && !manualQuoteRequired) {
+        total = 200;
+      }
+
+      // Round to nearest dollar
+      total = Math.round(total);
+
+      return { total, manualQuoteRequired, manualQuoteReason };
+    }
+
+    /* ══ Build inputs object from form ══ */
+    function buildInputs() {
+      return {
+        services:      [...S.services],
+        houseSqft:     parseFloat(document.getElementById('meas-house')?.value)    || 0,
+        stories:       S.stories || 1,
+        drivewaySqft:  parseFloat(document.getElementById('meas-driveway')?.value) || 0,
+        deckSqft:      parseFloat(document.getElementById('meas-deck')?.value)     || 0,
+        fenceLinearFt: parseFloat(document.getElementById('meas-fence')?.value)    || 0,
+        gutterStories: S.gutterStories || 0,
+      };
+    }
+
+    /* ══ Service labels ══ */
+    const SVC_LABELS = {
+      houseWash:      'House & Siding Wash',
+      driveway:       'Driveway Cleaning',
+      deck:           'Deck Cleaning',
+      fence:          'Fence Cleaning',
+      gutterCleaning: 'Gutter Cleaning',
+    };
+
+    /* ════════════════════════════════════════
+       STEP 1
+    ════════════════════════════════════════ */
+    function toggleSvc(el) {
+      el.classList.toggle('selected');
+      S.services[el.classList.contains('selected') ? 'add' : 'delete'](el.dataset.svc);
+      document.getElementById('err-s1').style.display = 'none';
+    }
+
+    function s1Next() {
+      if (!S.services.size) { document.getElementById('err-s1').style.display = 'block'; return; }
+      // Show conditional measurement blocks
+      ['houseWash', 'driveway', 'deck', 'fence', 'gutterCleaning'].forEach(k => {
+        const el = document.getElementById('cond-' + k);
+        if (el) el.classList.toggle('show', S.services.has(k));
+      });
+      goStep(2);
+      // Trigger recalculate so panel shows if inputs already filled
+      recalculate();
+    }
+
+    /* ════════════════════════════════════════
+       LIVE QUOTE (Step 2)
+    ════════════════════════════════════════ */
+    function pickStories(el) {
+      document.querySelectorAll('.radio-chip[data-stories]').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      S.stories = parseInt(el.dataset.stories, 10);
+      recalculate();
+    }
+
+    function pickGutterStories(el) {
+      document.querySelectorAll('.radio-chip[data-gutter-stories]').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      S.gutterStories = parseInt(el.dataset.gutterStories, 10);
+      document.getElementById('err-gutter-stories').style.display = 'none';
+    }
+
+    function recalculate() { /* pricing hidden until quote is submitted */ }
+
+    function qLine(label, price) {
+      return `<div class="quote-line"><span class="quote-line-label">${label}</span><span class="quote-line-price">${price}</span></div>`;
+    }
+
+    // Raw total before minimum (for minimum-applied note)
+    function computeRawTotal(inputs) {
+      let t = 0;
+      if (inputs.services.includes('driveway'))  t += inputs.drivewaySqft * 0.20;
+      if (inputs.services.includes('deck'))       t += inputs.deckSqft * 0.45;
+      if (inputs.services.includes('fence'))      t += inputs.fenceLinearFt * 1.50;
+      if (inputs.services.includes('houseWash') && inputs.houseSqft > 0 && inputs.houseSqft <= 5000 && inputs.stories < 4) {
+        t += houseWashBase(inputs.houseSqft);
+        if (inputs.stories === 2) t += 75;
+        if (inputs.stories === 3) t += 200;
+      }
+      if (inputs.services.includes('gutterCleaning') && inputs.gutterStories > 0 && inputs.gutterStories < 3) {
+        t += inputs.gutterStories === 1 ? 150 : 250;
+      }
+      return t;
+    }
+
+    /* ════════════════════════════════════════
+       STEP 2 → 3
+    ════════════════════════════════════════ */
+    function s2Next() {
+      let valid = true;
+
+      // Address
+      const addr = document.getElementById('prop-addr');
+      if (!addr.value.trim()) {
+        addr.classList.add('err');
+        document.getElementById('err-addr').style.display = 'block';
+        valid = false;
+      } else {
+        addr.classList.remove('err');
+        document.getElementById('err-addr').style.display = 'none';
+      }
+
+      // Per-service measurement validation
+      if (S.services.has('houseWash')) {
+        const v = document.getElementById('meas-house');
+        if (!v.value || parseFloat(v.value) <= 0) {
+          v.classList.add('err');
+          document.getElementById('err-house').style.display = 'block';
+          valid = false;
+        } else { v.classList.remove('err'); document.getElementById('err-house').style.display = 'none'; }
+
+        if (!S.stories) {
+          document.getElementById('err-stories').style.display = 'block';
+          valid = false;
+        } else {
+          document.getElementById('err-stories').style.display = 'none';
+        }
+      }
+      if (S.services.has('driveway')) {
+        const v = document.getElementById('meas-driveway');
+        if (!v.value || parseFloat(v.value) <= 0) { v.classList.add('err'); document.getElementById('err-driveway').style.display = 'block'; valid = false; }
+        else { v.classList.remove('err'); document.getElementById('err-driveway').style.display = 'none'; }
+      }
+      if (S.services.has('deck')) {
+        const v = document.getElementById('meas-deck');
+        if (!v.value || parseFloat(v.value) <= 0) { v.classList.add('err'); document.getElementById('err-deck').style.display = 'block'; valid = false; }
+        else { v.classList.remove('err'); document.getElementById('err-deck').style.display = 'none'; }
+      }
+      if (S.services.has('fence')) {
+        const v = document.getElementById('meas-fence');
+        if (!v.value || parseFloat(v.value) <= 0) { v.classList.add('err'); document.getElementById('err-fence').style.display = 'block'; valid = false; }
+        else { v.classList.remove('err'); document.getElementById('err-fence').style.display = 'none'; }
+      }
+      if (S.services.has('gutterCleaning')) {
+        if (!S.gutterStories) {
+          document.getElementById('err-gutter-stories').style.display = 'block';
+          valid = false;
+        } else {
+          document.getElementById('err-gutter-stories').style.display = 'none';
+        }
+      }
+
+      if (!valid) { document.getElementById('err-s2').style.display = 'block'; return; }
+      document.getElementById('err-s2').style.display = 'none';
+      goStep(3);
+    }
+
+    /* ════════════════════════════════════════
+       STEP 3 → 4
+    ════════════════════════════════════════ */
+    function s3Next() {
+      const checks = [
+        { id: 'c-first', err: 'err-first', ok: v => v.length > 0 },
+        { id: 'c-last',  err: 'err-last',  ok: v => v.length > 0 },
+        { id: 'c-phone', err: 'err-phone', ok: v => v.length > 0 },
+        { id: 'c-email', err: 'err-email', ok: v => v.includes('@') },
+      ];
+      let valid = true;
+      checks.forEach(c => {
+        const el = document.getElementById(c.id);
+        const pass = c.ok(el.value.trim());
+        el.classList.toggle('err', !pass);
+        document.getElementById(c.err).style.display = pass ? 'none' : 'block';
+        if (!pass) valid = false;
+      });
+      if (!valid) return;
+      buildReview();
+      goStep(4);
+    }
+
+    /* ════════════════════════════════════════
+       BUILD REVIEW (Step 4)
+    ════════════════════════════════════════ */
+    function buildReview() {
+      const inputs = buildInputs();
+      const addr   = document.getElementById('prop-addr').value.trim();
+      const sidMat = document.getElementById('siding-mat').value;
+      const notes  = document.getElementById('extra-notes').value.trim();
+
+      const svcNames = {
+        houseWash:      'House & Siding Wash',
+        driveway:       'Driveway Cleaning',
+        deck:           'Deck Cleaning',
+        fence:          'Fence Cleaning',
+        gutterCleaning: 'Gutter Cleaning',
+      };
+      const svcRows = [...S.services].map(k => {
+        if (k === 'houseWash' && inputs.houseSqft > 0) {
+          const storLabel = S.stories ? ` · ${S.stories}${S.stories >= 4 ? '+' : ''}-story` : '';
+          return rrow(svcNames[k], `${inputs.houseSqft.toLocaleString()} sq ft${storLabel}`);
+        }
+        if (k === 'driveway'  && inputs.drivewaySqft  > 0) return rrow(svcNames[k], `${inputs.drivewaySqft.toLocaleString()} sq ft`);
+        if (k === 'deck'      && inputs.deckSqft       > 0) return rrow(svcNames[k], `${inputs.deckSqft.toLocaleString()} sq ft`);
+        if (k === 'fence'     && inputs.fenceLinearFt  > 0) return rrow(svcNames[k], `${inputs.fenceLinearFt.toLocaleString()} linear ft`);
+        if (k === 'gutterCleaning' && inputs.gutterStories > 0) {
+          const gs = inputs.gutterStories >= 3 ? '3+-story' : `${inputs.gutterStories}-story`;
+          return rrow(svcNames[k], gs);
+        }
+        return '';
+      }).join('');
+
+      let html = '';
+      html += `<div class="review-block"><div class="review-block-title">Services &amp; Measurements</div><div class="review-rows">${svcRows}</div></div>`;
+
+      html += `<div class="review-block"><div class="review-block-title">Property</div><div class="review-rows">
+        ${rrow('Address', addr)}
+        ${sidMat ? rrow('Siding Material', sidMat) : ''}
+        ${notes  ? rrow('Notes', notes) : ''}
+      </div></div>`;
+
+      html += `<div class="review-block"><div class="review-block-title">Contact</div><div class="review-rows">
+        ${rrow('Name',  document.getElementById('c-first').value.trim() + ' ' + document.getElementById('c-last').value.trim())}
+        ${rrow('Phone', document.getElementById('c-phone').value.trim())}
+        ${rrow('Email', document.getElementById('c-email').value.trim())}
+        ${document.getElementById('c-heard').value ? rrow('Source', document.getElementById('c-heard').value) : ''}
+      </div></div>`;
+
+      document.getElementById('review-content').innerHTML = html;
+    }
+
+    function rrow(k, v) {
+      return `<div class="review-row"><span class="review-key">${k}</span><span class="review-val">${v}</span></div>`;
+    }
+
+    /* ════════════════════════════════════════
+       SUBMIT
+    ════════════════════════════════════════ */
+    async function submitQuote() {
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = 'Sending…';
+
+      const inputs  = buildInputs();
+      const result  = calculateQuote(inputs);
+      const first   = document.getElementById('c-first').value.trim();
+      const last    = document.getElementById('c-last').value.trim();
+      const phone   = document.getElementById('c-phone').value.trim();
+      const email   = document.getElementById('c-email').value.trim();
+      const addr    = document.getElementById('prop-addr').value.trim();
+      const heard   = document.getElementById('c-heard').value || 'Not specified';
+      const notes   = document.getElementById('extra-notes').value.trim() || 'None';
+      const sidMat  = document.getElementById('siding-mat').value || 'N/A';
+      const smsConsent = document.getElementById('sms-consent').checked ? 'Yes — consented via web form' : 'No';
+      const storiesLabel = S.stories ? (S.stories >= 4 ? '4+ stories' : S.stories + '-story') : 'N/A';
+
+      // Build quote lines
+      const qLines = [];
+      if (S.services.has('houseWash') && inputs.houseSqft > 0) {
+        if (inputs.houseSqft > 5000) {
+          qLines.push('  House & Siding Wash: CUSTOM QUOTE (over 5,000 sq ft)');
+        } else {
+          const base = houseWashBase(inputs.houseSqft);
+          qLines.push(`  House & Siding Wash: ${inputs.houseSqft.toLocaleString()} sq ft — $${base}`);
+          if (inputs.stories === 2) qLines.push('  2-Story Surcharge: +$75');
+          if (inputs.stories === 3) qLines.push('  3-Story Surcharge: +$200');
+          if (inputs.stories >= 4)  qLines.push('  Stories: CUSTOM QUOTE (4+ stories)');
+        }
+      }
+      if (S.services.has('driveway') && inputs.drivewaySqft > 0)
+        qLines.push(`  Driveway: ${inputs.drivewaySqft.toLocaleString()} sq ft × $0.20 = $${Math.round(inputs.drivewaySqft * 0.20)}`);
+      if (S.services.has('deck') && inputs.deckSqft > 0)
+        qLines.push(`  Deck: ${inputs.deckSqft.toLocaleString()} sq ft × $0.45 = $${Math.round(inputs.deckSqft * 0.45)}`);
+      if (S.services.has('fence') && inputs.fenceLinearFt > 0)
+        qLines.push(`  Fence: ${inputs.fenceLinearFt.toLocaleString()} lin ft × $1.50 = $${Math.round(inputs.fenceLinearFt * 1.50)}`);
+      if (S.services.has('gutterCleaning') && inputs.gutterStories > 0) {
+        if (inputs.gutterStories >= 3) {
+          qLines.push('  Gutter Cleaning: CUSTOM QUOTE (3+ stories)');
+        } else {
+          const gPrice = inputs.gutterStories === 1 ? 150 : 250;
+          qLines.push(`  Gutter Cleaning: ${inputs.gutterStories}-story — $${gPrice}`);
+        }
+      }
+
+      const totalLine = result.manualQuoteRequired
+        ? `  TOTAL: CUSTOM QUOTE REQUIRED\n  Reason: ${result.manualQuoteReason}`
+        : `  TOTAL: $${result.total}${computeRawTotal(inputs) < 200 ? ' (minimum applied)' : ''}`;
+
+      const msgBody = `
+NEW QUOTE REQUEST — Orca Exterior Cleaning Website
+${'═'.repeat(46)}
+
+CUSTOMER
+  Name:        ${first} ${last}
+  Phone:       ${phone}
+  Email:       ${email}
+  Property:    ${addr}
+  Source:      ${heard}
+  SMS Consent: ${smsConsent}
+
+QUOTE BREAKDOWN
+${qLines.join('\n')}
+  ──────────────────────────────────────
+${totalLine}
+
+PROPERTY DETAILS
+  Siding Material: ${sidMat}
+  Stories:         ${storiesLabel}
+
+NOTES
+  ${notes}
+
+${'─'.repeat(46)}
+Auto-generated by the Orca Exterior Cleaning website.
+Final pricing confirmed after on-site assessment.
+`.trim();
+
+      const emailParams = {
+        subject:   result.manualQuoteRequired
+          ? `Custom Quote Needed — ${first} ${last}`
+          : `New Quote Request — ${first} ${last} ($${result.total})`,
+        message:   msgBody,
+        to_name:   'Orca Exterior Cleaning Team',
+        from_name: `${first} ${last}`,
+        reply_to:  email,
+      };
+
+      /* Try EmailJS */
+      if (EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+        try {
+          emailjs.init(EMAILJS_PUBLIC_KEY);
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, emailParams);
+          showSuccess(first, email, result);
+          return;
+        } catch (err) {
+          console.error('EmailJS error:', err);
+        }
+      }
+
+      /* Fallback: mailto */
+      const a = document.createElement('a');
+      a.href = `mailto:contact@aquanovapw.com?subject=${encodeURIComponent(emailParams.subject)}&body=${encodeURIComponent(msgBody)}`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showSuccess(first, email, result);
+    }
+
+    function showSuccess(firstName, email, result) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-success').classList.add('active');
+      markAllDone();
+
+      const rawTotal = computeRawTotal(buildInputs());
+      const minNote  = (!result.manualQuoteRequired && rawTotal > 0 && rawTotal < 200)
+        ? `<div class="success-note">$200 minimum applied</div>` : '';
+
+      if (result.manualQuoteRequired) {
+        document.getElementById('success-headline').textContent = 'Custom Quote Requested';
+        document.getElementById('success-price-block').innerHTML =
+          `<div class="success-price">TBD</div>
+           <div class="success-note">${result.manualQuoteReason}</div>`;
+        document.getElementById('success-detail').innerHTML =
+          `Our team will review your job details and send you a tailored price within 24 hours.`;
+      } else {
+        document.getElementById('success-headline').textContent = 'Your Instant Quote';
+        document.getElementById('success-price-block').innerHTML =
+          `<div class="success-price">$${result.total}</div>
+           <div class="success-note">Estimated Total</div>${minNote}`;
+        document.getElementById('success-detail').innerHTML =
+          `We've received your request, ${firstName}. We'll confirm this price and reach out within 24 hours to schedule your appointment.`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ════════════════════════════════════════
+       NAVIGATION & PROGRESS
+    ════════════════════════════════════════ */
+    function goStep(n) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      updateProgress(n);
+      window.scrollTo({ top: document.querySelector('.progress-wrapper').offsetTop - document.querySelector('nav').offsetHeight, behavior: 'smooth' });
+    }
+
+    function updateProgress(n) {
+      for (let i = 1; i <= 4; i++) {
+        const ps = document.getElementById('ps-' + i);
+        ps.classList.remove('active', 'done');
+        const circle = ps.querySelector('.progress-step-circle');
+        if (i < n) { ps.classList.add('done'); circle.innerHTML = checkSVG(); }
+        else        { if (i === n) ps.classList.add('active'); circle.textContent = i; }
+      }
+      for (let i = 1; i <= 3; i++)
+        document.getElementById('pl-' + i).style.width = n > i ? '100%' : '0%';
+    }
+
+    function markAllDone() {
+      for (let i = 1; i <= 4; i++) {
+        const ps = document.getElementById('ps-' + i);
+        ps.classList.remove('active'); ps.classList.add('done');
+        ps.querySelector('.progress-step-circle').innerHTML = checkSVG();
+      }
+      for (let i = 1; i <= 3; i++) document.getElementById('pl-' + i).style.width = '100%';
+    }
+
+    function checkSVG() {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    }
   </script>
 
 </body>
